@@ -7,6 +7,10 @@ services:
     container_name: ffc-pay-request-editor
     depends_on:
       - ffc-pay-request-editor-postgres
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-request-editor-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -41,6 +45,8 @@ services:
       BANNER_EMAIL: ${BANNER_EMAIL}
   ffc-pay-request-editor-postgres:
     image: postgres:11.4-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_pay_request_editor
       POSTGRES_PASSWORD: ppp
