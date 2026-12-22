@@ -28,4 +28,4 @@ const processPaymentRequest = async (paymentRequest) => {
   }
 }
 
-module.exports = processPaymentRequest 
+module.exports = processPaymentRequest
