@@ -8,15 +8,14 @@ services:
     image: ffc-pay-request-editor-development
     container_name: ffc-pay-request-editor-development
     ports:
-      - "3001:3001"
-      - "9230:9229"
+      - "127.0.0.1:3001:3001"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
 
   ffc-pay-request-editor-postgres:
     ports:
-      - "5425:5432"
+      - "127.0.0.1:5425:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
